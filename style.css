@@ -16,7 +16,8 @@ body{
     padding: 2rem;
     border-radius: 1rem;
     min-height: 45vh;
-    width: 26vw;
+    width: 90%;
+    max-width: 400px;
 }
 
 form{
@@ -30,18 +31,21 @@ form select,input,button{
     outline: none;
 }
 
-form input{
+form input {
     border: 1px solid lightgrey;
-    padding-left: 0.5rem;
+    padding: 0 0.75rem;   /* better spacing on both sides */
     font-size: 1rem;
     height: 3rem;
+    width: 100%;          /* 🔥 ensures full width */
+    box-sizing: border-box; /* prevents overflow issues */
 }
-
 .dropdown{
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin: 2rem;
+    gap: 10px;
+    margin: 2rem 0;
+    flex-wrap: wrap;   /* 🔥 allows wrapping on small screens */
 }
 
 .select-container img{
@@ -50,11 +54,12 @@ form input{
 
 .select-container{
     display: flex;
-    justify-content: center;
     align-items: center;
     border-radius: 0.5rem;
     border: 1px solid lightgrey;
-    width: 6rem;
+    width: 100%;
+    max-width: 120px;
+    padding: 5px;
 }
 
 .material-symbols-outlined{
@@ -76,4 +81,26 @@ form button{
     color: white;
     background-color: rgb(116, 78, 30);
     cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .dropdown {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .from, .to {
+        width: 100%;
+        text-align: center;
+    }
+
+    .select-container {
+        width: 100%;
+        max-width: 200px;
+        margin: auto;
+    }
+
+    .material-symbols-outlined {
+        transform: rotate(90deg); /* looks better vertically */
+    }
 }
